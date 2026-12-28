@@ -183,3 +183,21 @@ Based on my observation, there are very few grammatical cases and quite some pun
 
 ### Conclusions
 I conclude that changing the model behavior here is the task that cannot be solved with the data at hands. I tought the model to do error correction, but teaching it to understand and apply ukrainian gramma it a way harder task.
+
+## Experiment 6: Try specialised ukrainian model
+
+### Motivation
+I'll try to finetune a model that knows ukrainian language and gramma and thus will perform better. I hope it will finally start correcting more complex grammatical errors
+
+### Description
+MamayLM-Gemma-3-12B-IT-v2.0, with the identical settings as in experiment #2.
+
+### Deliverables
+[Predict](../notebooks/06_ukrainian_model/train.ipynb)
+[Score](../notebooks/06_ukrainian_model/score.ipynb)
+
+### Interpretation
+F1 raised by ~0.1 and the model started correcting more complex errors: number, gender, prep, case, UngrammaticalStructure. Conjuction class stays a challenge as well as other less represented classes. 
+
+### Conclusions
+MamayLM, as a model trained extensively on ukrainian language, demonstrates progress for error classes that are decently represented in the dataset. I suppose next steps would be to provide more samples as well as modify the prompt with a few shot examples for classes that are more complex to handle. 
